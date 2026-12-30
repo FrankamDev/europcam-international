@@ -3,7 +3,7 @@ import {
     MapPin,
     Phone,
     Mail,
-    
+
     ArrowRight,
     Send,
     Globe,
@@ -11,11 +11,12 @@ import {
 import { Link } from "react-router-dom";
 import { FaFacebook, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { BsYoutube } from "react-icons/bs";
+import { useShopStore } from "../stores/ShopStore";
 
 const company = {
     name: "EUROPCAM INTERNATIONAL",
     description:
-        "Votre partenaire de confiance pour le commerce général, l'import-export, la distribution, le négoce automobile et les vins & spiritueux.",
+    "Votre partenaire de confiance pour le commerce général, l'import-export, la distribution, le négoce automobile et les vins & spiritueux.",
     address: "Yaoundé, Cameroun",
     phone: "+237 6 90 461 830",
     email: "contact@europcam.com",
@@ -39,6 +40,7 @@ const categories = [
 export default function Footer() {
     const [email, setEmail] = useState("");
 
+    const addToCart = useShopStore((state) => state.addToCart);
     function handleNewsletter(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
@@ -221,7 +223,7 @@ export default function Footer() {
                 </div>
             </div>
 
-            {/* COPYRIGHT */}
+
             <div className="border-t border-white/10">
                 <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-5 text-center sm:flex-row sm:text-left">
                     <p className="text-xs text-white/50">
@@ -239,6 +241,16 @@ export default function Footer() {
                 </div>
             </div>
 
+            
+
+            <button onClick={() => addToCart(3)} className="fixed bottom-5 right-5 rounded-full bg-brand-gold px-4 py-2 text-sm font-bold text-brand-navy transition hover:bg-yellow-400">
+                Ajouter au panier
+            </button>
         </footer>
     );
 }
+
+
+
+
+

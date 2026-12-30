@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import {
     Search,
     ShoppingCart,
@@ -10,7 +10,10 @@ import {
     Phone,
     Mail,
 } from "lucide-react";
+
 import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useShopStore } from "../stores/ShopStore";
+
 
 const navigation = [
     { label: "Accueil", path: "/" },
@@ -25,9 +28,13 @@ export default function Header() {
     const [searchOpen, setSearchOpen] = useState(false);
     const [search, setSearch] = useState("");
 
+    const cartCount = useShopStore((state) =>
+        state.cart.reduce((total, item) => total + item.quantity, 0)
+    );
+
     const navigate = useNavigate();
 
-    function handleSearch(event: React.FormEvent<HTMLFormElement>) {
+    function handleSearch(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
         const query = search.trim();
@@ -44,7 +51,7 @@ export default function Header() {
     return (
         <header className="sticky top-0 z-50 bg-white shadow-sm">
 
-            {/* BARRE SUPÉRIEURE */}
+            {/* TOP BAR */}
             <div className="bg-brand-navy px-3 py-2 text-[10px] text-white sm:text-xs">
                 <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -67,11 +74,11 @@ export default function Header() {
                         </a>
                     </div>
 
-                    <span>🇫🇷 FR</span>
+                    <span>FR</span>
                 </div>
             </div>
 
-            {/* NAVIGATION */}
+            {/* MAIN NAVIGATION */}
             <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-5">
 
                 <Link to="/" className="shrink-0">
@@ -112,7 +119,7 @@ export default function Header() {
                         aria-expanded={searchOpen}
                         className="transition hover:text-brand-gold"
                     >
-                        {searchOpen ? <X size={22} /> : <Search size={22} />}
+                        {searchOpen ? <X size={21} /> : <Search size={21} />}
                     </button>
 
                     <Link
@@ -120,15 +127,25 @@ export default function Header() {
                         aria-label="Mon compte"
                         className="transition hover:text-brand-gold"
                     >
-                        <UserRound size={23} />
+                        <UserRound size={22} />
                     </Link>
 
+                    {/* CART WITH LIVE COUNTER */}
                     <Link
                         to="/panier"
-                        aria-label="Mon panier"
-                        className="transition hover:text-brand-gold"
+                        aria-label={`Mon panier, ${cartCount} article(s)`}
+                        className="relative flex items-center justify-center transition hover:text-brand-gold"
                     >
-                        <ShoppingCart size={24} />
+                        <ShoppingCart size={23} />
+
+                        {cartCount > 0 && (
+                            <span
+                                key={cartCount}
+                                className="absolute -right-2.5 -top-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#e47911] px-1 text-[10px] font-bold leading-none text-white ring-2 ring-white"
+                            >
+                                {cartCount > 99 ? "99+" : cartCount}
+                            </span>
+                        )}
                     </Link>
 
                     <button
@@ -138,37 +155,38 @@ export default function Header() {
                             setSearchOpen(false);
                         }}
                         aria-label="Ouvrir le menu"
+                        aria-expanded={menuOpen}
                         className="lg:hidden"
                     >
-                        {menuOpen ? <X size={25} /> : <Menu size={25} />}
+                        {menuOpen ? <X size={23} /> : <Menu size={23} />}
                     </button>
                 </div>
             </div>
 
-            {/* BARRE DE RECHERCHE */}
+            {/* SEARCH */}
             {searchOpen && (
-                <div className="border-t border-slate-100 bg-white px-4 py-4 shadow-md">
+                <div className="border-t border-slate-100 bg-white px-4 py-3 shadow-md">
                     <form
                         onSubmit={handleSearch}
                         className="mx-auto flex max-w-3xl gap-2"
                     >
-                        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-slate-200 px-3 focus-within:border-brand-gold">
-                            <Search size={19} className="shrink-0 text-slate-400" />
+                        <div className="flex min-w-0 flex-1 items-center gap-2 border border-slate-300 px-3 focus-within:border-brand-gold">
+                            <Search size={17} className="shrink-0 text-slate-400" />
 
                             <input
                                 type="search"
                                 autoFocus
                                 value={search}
                                 onChange={(event) => setSearch(event.target.value)}
-                                placeholder="Rechercher un produit, une catégorie..."
-                                className="w-full min-w-0 py-3 text-sm text-slate-800 outline-none"
+                                placeholder="Rechercher un produit..."
+                                className="w-full min-w-0 py-2.5 text-xs text-slate-800 outline-none"
                             />
                         </div>
 
                         <button
                             type="submit"
                             disabled={!search.trim()}
-                            className="rounded-lg bg-brand-gold px-5 text-sm font-bold text-brand-navy transition hover:bg-yellow-400 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="bg-brand-gold px-4 text-xs font-bold text-brand-navy hover:bg-yellow-400 disabled:opacity-50"
                         >
                             Rechercher
                         </button>
@@ -176,16 +194,18 @@ export default function Header() {
                 </div>
             )}
 
-            {/* MENU MOBILE */}
+            {/* MOBILE MENU */}
             {menuOpen && (
-                <nav className="border-t border-slate-100 bg-white px-5 py-3 lg:hidden">
+                <nav className="border-t border-slate-100 bg-white px-5 py-2 lg:hidden">
                     {navigation.map((item) => (
                         <NavLink
                             key={item.path}
                             to={item.path}
                             onClick={() => setMenuOpen(false)}
                             className={({ isActive }) =>
-                                `block border-b border-slate-100 py-4 text-sm font-semibold ${isActive ? "text-brand-gold" : "text-brand-navy"
+                                `block border-b border-slate-100 py-3 text-xs font-semibold ${isActive
+                                    ? "text-brand-gold"
+                                    : "text-brand-navy"
                                 }`
                             }
                         >
@@ -196,9 +216,20 @@ export default function Header() {
                     <Link
                         to="/compte"
                         onClick={() => setMenuOpen(false)}
-                        className="block py-4 text-sm font-semibold text-brand-navy"
+                        className="block py-3 text-xs font-semibold text-brand-navy"
                     >
                         Mon compte
+                    </Link>
+
+                    <Link
+                        to="/panier"
+                        onClick={() => setMenuOpen(false)}
+                        className="flex items-center justify-between py-3 text-xs font-semibold text-brand-navy"
+                    >
+                        Mon panier
+                        <span className="bg-brand-navy px-2 py-1 text-[10px] text-white">
+                            {cartCount}
+                        </span>
                     </Link>
                 </nav>
             )}
