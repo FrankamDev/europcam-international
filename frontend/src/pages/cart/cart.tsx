@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 
 import { products, formatPrice } from "../../data/catalog";
-import { useShopStore } from "../../stores/shopStore";
+import { useShopStore } from "../../stores/ShopStore";
 
 export default function Cart() {
     const cart = useShopStore((state) => state.cart);
