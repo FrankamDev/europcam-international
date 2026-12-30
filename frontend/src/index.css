@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #072662;
+  --color-brand-blue: #1C6CA4;
+  --color-brand-gold: #C39336;
+  --color-brand-white: #FFFFFF;
+  --color-brand-gray: #F5F7FA;
+
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: white;
+  color: #172033;
+}
+
+/* ========================================
+   EUROPCAM - INFINITE PARTNERS MARQUEE
+======================================== */
+
+.partners-track {
+  animation: partners-scroll 30s linear infinite;
+  will-change: transform;
+}
+
+.partners-marquee:hover .partners-track {
+  animation-play-state: paused;
+}
+
+@keyframes partners-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Respect des préférences de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  .partners-track {
+    animation: none;
+  }
+}
