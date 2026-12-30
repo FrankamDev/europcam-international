@@ -23,7 +23,7 @@ const slides = [
         title: "Des opportunités sans frontières.",
         description:
             "Nous vous accompagnons dans vos projets d'achat et d'import-export.",
-        image: "/images/herojpg",
+        image: "/images/hero.jpg",
     },
 ];
 
