@@ -1,6 +1,6 @@
 
 import { Link } from "react-router-dom";
-import { ArrowLeft, Home } from "lucide-react";
+import {  Home } from "lucide-react";
 
 interface PlaceholderPageProps {
     title: string;
