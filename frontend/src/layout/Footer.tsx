@@ -243,9 +243,7 @@ export default function Footer() {
 
             
 
-            <button onClick={() => addToCart(3)} className="fixed bottom-5 right-5 rounded-full bg-brand-gold px-4 py-2 text-sm font-bold text-brand-navy transition hover:bg-yellow-400">
-                Ajouter au panier
-            </button>
+            
         </footer>
     );
 }
